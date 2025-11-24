@@ -1,0 +1,14 @@
+Error:
+0x87D00324 - The application was not detected after installation completed.
+
+Cause:
+Detection method incorrect or missing registry/file path.
+
+Troubleshooting:
+1. Check installation logs in AppEnforce.log.
+2. Validate MSI ProductCode or file version.
+3. Update SCCM detection rule.
+4. Redistribute application content.
+
+Fix:
+Updated registry-based detection method — deployment succeeded.

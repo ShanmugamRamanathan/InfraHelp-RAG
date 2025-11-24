@@ -1,0 +1,22 @@
+Issue:
+SCOM shows agent status as "Unreachable" for multiple Windows servers.
+
+Root Causes:
+1. TCP port 5723 blocked between agent and management server.
+2. HealthService service stopped or hung.
+3. Expired or missing certificate in certificate-authenticated environments.
+4. DNS name resolution failure.
+
+Troubleshooting Steps:
+1. Verify network connectivity:
+   Test-NetConnection <MS_Name> -Port 5723
+2. Restart HealthService:
+   Restart-Service HealthService
+3. Validate certificate expiry in certlm.msc
+4. Flush DNS:
+   ipconfig /flushdns
+5. Reinstall SCOM agent if still unreachable:
+   MOMAgent.msi /repair
+
+Resolution:
+Firewall team restored port 5723 communication, agent became healthy.

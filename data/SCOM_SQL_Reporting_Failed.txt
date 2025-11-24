@@ -1,0 +1,15 @@
+Alert:
+"Data Warehouse DB Write Action Failed"
+
+Root Causes:
+1. SQL job suspended.
+2. DW database reached 95% storage limit.
+3. SCOM reporting account password expired.
+
+Troubleshooting:
+1. Check SQL Agent job status.
+2. Verify disk space on DW server.
+3. Reset reporting service account password + update Run As profile.
+
+Fix:
+Expanded DW DB drive — reporting resumed.

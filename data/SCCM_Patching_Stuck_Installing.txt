@@ -1,0 +1,18 @@
+Issue:
+Windows updates stuck at “Installing 0%” on multiple clients.
+
+Possible Causes:
+1. Delivery Optimization disabled.
+2. Pending reboot preventing install.
+3. Software Update Scan Error in WindowsUpdate.log.
+
+Resolution Steps:
+1. Reboot system.
+2. Reset Windows Update components:
+   net stop wuauserv
+   del %windir%\SoftwareDistribution
+   net start wuauserv
+3. Re-run Software Updates Deployment Evaluation Cycle.
+
+Result:
+Updates installed successfully after component reset.

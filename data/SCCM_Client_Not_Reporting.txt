@@ -1,0 +1,17 @@
+Symptoms:
+Device appears online but not reporting hardware/software inventory.
+
+Causes:
+1. Corrupted WMI repository.
+2. SMS Agent Host service failure.
+3. Inventory schedule disabled.
+
+Fix:
+1. Repair WMI:
+   winmgmt /salvagerepository
+2. Restart CCMExec service.
+3. Force inventory cycle via:
+   Invoke-CIMMethod -Namespace root\ccm -Class SMS_Client -MethodName TriggerSchedule
+
+Resolution:
+WMI repaired → reporting restored.

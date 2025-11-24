@@ -1,0 +1,15 @@
+Issue:
+Client shows "Assigned Management Point: None"
+
+Root Causes:
+1. Client IP not within boundary range.
+2. Boundary group missing content location.
+3. DHCP subnet mismatch.
+
+Fix:
+1. Add missing subnet to boundary.
+2. Link to appropriate boundary group.
+3. Trigger machine policy refresh.
+
+Validation:
+Client assigned correct MP after 20 minutes.

@@ -1,0 +1,16 @@
+Symptoms:
+High CPU and queue backlog on SCOM management server.
+
+Reasons:
+1. Too many agents reporting to one MS.
+2. Runbook automation workflows stuck.
+3. SQL deadlocks in OpsDB.
+
+Actions:
+1. Redistribute agents across management servers.
+2. Restart Microsoft Monitoring Agent and Orchestrator services.
+3. Check SQL performance counters.
+4. Increase grooming frequency.
+
+Outcome:
+Load balancing resolved performance issue.

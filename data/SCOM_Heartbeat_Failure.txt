@@ -1,0 +1,13 @@
+Alert:
+Heartbeat Failure - The agent has not sent heartbeat for more than 5 minutes.
+
+Possible Causes:
+1. High CPU usage preventing agent processing.
+2. Network latency or packet drop.
+3. SCOM agent service disabled.
+
+Fix:
+1. Check CPU utilization using Task Manager.
+2. Restart HealthService.
+3. Validate network route with tracert.
+4. Ensure server not in maintenance mode.

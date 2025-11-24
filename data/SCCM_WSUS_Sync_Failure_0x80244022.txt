@@ -1,0 +1,14 @@
+Issue:
+Software Update Point synchronization fails with error 0x80244022.
+
+Meaning:
+HTTP timeout when WSUS communicates with Microsoft update servers.
+
+Resolution Steps:
+1. Increase WSUS Web.config timeout to 600 seconds.
+2. Ensure proxy authentication configured correctly.
+3. Restart WSUSPool in IIS.
+4. Run WSUS cleanup wizard.
+
+Outcome:
+After increasing timeout, sync completed successfully.

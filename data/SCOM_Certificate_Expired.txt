@@ -1,0 +1,14 @@
+Symptoms:
+Agents not communicating after certificate renewal period.
+
+Root Cause:
+SCOM certificate expired, causing mutual authentication failure.
+
+Remediation:
+1. Request new certificate from PKI.
+2. Import certificate into Local Computer → Personal store.
+3. Configure MOMCertImport.exe with new certificate thumbprint.
+4. Restart agent service.
+
+Prevention:
+Enable certificate expiry monitoring in SCOM.
