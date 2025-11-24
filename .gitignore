@@ -1,0 +1,6 @@
+rag/
+__pycache__/
+.ipynb_checkpoints/
+chroma_db/
+.env
+*.log
