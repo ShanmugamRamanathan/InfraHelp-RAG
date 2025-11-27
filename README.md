@@ -1,120 +1,243 @@
-📘 InfraHelp-RAG — AI-Powered SCOM/SCCM Assistant
-🚀 End-to-End Retrieval-Augmented Generation System
+Got it — here is a **clean, polished, copy-paste-ready `README.md` file** exactly as you need it.
+Just copy this entire block into your `README.md` in GitHub.
 
-Built with:
+---
 
-ChromaDB
+# 📘 **InfraHelp-RAG — AI-Powered SCOM/SCCM Troubleshooting Assistant**
 
-Sentence Transformers
+An end-to-end **Retrieval-Augmented Generation (RAG)** system that answers **SCOM/SCCM infrastructure troubleshooting questions** using your own documentation, embeddings, semantic search, and a HuggingFace LLM.
 
-HuggingFace Mistral
+This project demonstrates real-world AI engineering skills:
+✔ Document ingestion
+✔ Embedding generation
+✔ Vector search with ChromaDB
+✔ RAG prompt engineering
+✔ HuggingFace LLM integration
+✔ FastAPI backend
+✔ Streamlit chatbot UI
+✔ End-to-end architecture
 
-FastAPI
+---
 
-Streamlit
+## 🚀 **Overview**
 
-Python
+InfraHelp-RAG is designed to help infrastructure engineers troubleshoot SCOM/SCCM issues using an AI assistant grounded in your own documents.
 
-🧠 Project Overview
+The system can answer questions like:
 
-InfraHelp-RAG is an AI assistant designed to answer SCOM/SCCM troubleshooting questions using a Retrieval-Augmented Generation (RAG) pipeline.
+* *“How to fix SCOM heartbeat failure?”*
+* *“Why does SCCM show error 0x87D00324?”*
+* *“Why is the SCCM client not reporting?”*
+* *“What does my resume say about automation?”*
 
-This system:
+---
 
-Loads and chunks infra documentation
+## 🧠 **Architecture**
 
-Creates embeddings with MiniLM
-
-Stores them in Chroma vector DB
-
-Performs semantic search
-
-Sends context + question to a HuggingFace LLM
-
-Generates grounded, evidence-backed answers
-
-Provides a clean Streamlit chatbot UI
-
-This is a production-ready RAG template for enterprise use cases.
-
-🏗 Architecture
-                  ┌─────────────────────────┐
-                  │      User Query         │
-                  └─────────────┬───────────┘
-                                │
+```
+                 ┌─────────────────────────┐
+                 │        User Query        │
+                 └──────────────┬──────────┘
                                 ▼
-                    ┌──────────────────────┐
-                    │     Retriever        │
-                    │ (ChromaDB + MiniLM)  │
-                    └─────────┬────────────┘
-                              │ Retrieved Chunks
-                              ▼
-                 ┌────────────────────────────┐
-                 │         LLM (Mistral)      │
-                 │   Uses context + question  │
-                 └─────────────┬──────────────┘
-                               ▼
-                ┌──────────────────────────────┐
-                │  Final Answer + Citations    │
-                └──────────────────────────────┘
+                 ┌─────────────────────────┐
+                 │     Retriever Layer     │
+                 │  (ChromaDB + MiniLM)    │
+                 └──────────────┬──────────┘
+                          Retrieved Chunks
+                                ▼
+                 ┌─────────────────────────┐
+                 │     LLM (Mistral 7B)    │
+                 │ HuggingFace Inference   │
+                 └──────────────┬──────────┘
+                                ▼
+                 ┌─────────────────────────┐
+                 │  Final Answer + Sources │
+                 └─────────────────────────┘
+```
 
-⚙ How to Run Locally
-1) Clone Repo
+---
+
+## 🗂 **Project Structure**
+
+```
+InfraHelp-RAG/
+│
+├── data/                 # PDF + TXT knowledge base
+├── src/
+│   ├── ingest.py         # Load + chunk documents + create embeddings
+│   ├── retriever.py      # Semantic search from ChromaDB
+│   ├── llm_client.py     # HuggingFace Mistral LLM client
+│   ├── rag_pipeline.py   # Full RAG flow
+│   └── api.py            # FastAPI backend
+│
+├── app/
+│   └── app.py            # Streamlit front-end chatbot
+│
+├── chroma_db/            # Auto-generated vector DB (ignored in git)
+├── requirements.txt
+└── README.md
+```
+
+---
+
+## ⚙️ **Installation**
+
+### 1️⃣ Clone repo
+
+```
 git clone https://github.com/<your-username>/InfraHelp-RAG.git
 cd InfraHelp-RAG
+```
 
-2) Create Virtual Env
+### 2️⃣ Create virtual environment
+
+**Windows**
+
+```
 python -m venv venv
 venv\Scripts\activate
+```
 
-3) Install Dependencies
+**Mac/Linux**
+
+```
+python3 -m venv venv
+source venv/bin/activate
+```
+
+### 3️⃣ Install dependencies
+
+```
 pip install -r requirements.txt
+```
 
-4) Add HuggingFace Token
+### 4️⃣ Add HuggingFace API key
 
-Create .env:
+Create a file: `.env`
 
+```
 HF_API_KEY=your_token_here
+```
 
-5) Ingest Data
+---
+
+## 🧩 **Usage**
+
+### ✔ Step 1 — Ingest Documents
+
+```
 python src/ingest.py
+```
 
-6) Run API
+This reads files from `data/`, chunks them, generates embeddings, and stores them in ChromaDB.
+
+---
+
+### ✔ Step 2 — Start FastAPI Backend
+
+```
 uvicorn src.api:app --reload --port 8000
+```
 
-7) Run UI
+Test the API at:
+
+```
+http://localhost:8000/docs
+```
+
+---
+
+### ✔ Step 3 — Launch Streamlit UI
+
+```
 streamlit run app/app.py
+```
 
-⭐ Features
+A browser UI opens where you can chat with your RAG assistant.
 
-✔ Chunk-based document ingestion
+---
 
-✔ Chroma vector storage
+## ✨ **Features**
 
-✔ Semantic search
+### 🔍 Retrieval-Augmented Generation
 
-✔ HuggingFace Mistral inference
+* MiniLM embeddings
+* ChromaDB vector storage
+* High-quality semantic search
 
-✔ RAG prompt engineering
+### 🤖 LLM Integration
 
-✔ FastAPI backend
+* Mistral-7B-Instruct (HuggingFace)
+* Grounded answers
+* Can be extended to produce citations
 
-✔ Streamlit chatbot UI
+### 🛰 Clean backend + frontend
 
-✔ Metadata-based evidence tracking
+* FastAPI backend endpoint for querying
+* Streamlit chatbot UI
+* Supports metadata (file name, chunk ID, page)
 
-✔ Clean architecture
+### 🧱 Extendable architecture
 
-📌 Example Queries
+* Add chat history
+* Add citations
+* Add PDF viewer
+* Add agents
 
-“Why does SCCM show error 0x87D00324?”
+---
 
-“How to fix SCOM heartbeat failure?”
+## 📝 **Example Query**
 
-“Agent unreachable — what should I check?”
+**User:**
+*“Why does SCCM show error 0x87D00324?”*
 
-👨‍💻 Author
+**AI Answer (sample):**
+This error occurs when the deployment times out before installation finishes. The application may still be installing in the background.
 
-Shanmugam Ramanathan
-SCOM/SCCM Engineer → transitioning into AI Engineering.
-Passionate about building practical AI automation tools.
+**Sources:**
+
+* `SCCM_Deployment_0x87D00324.txt (chunk 1)`
+
+---
+
+## 🛠 **Technologies Used**
+
+| Component      | Technology                          |
+| -------------- | ----------------------------------- |
+| Embeddings     | Sentence Transformers (MiniLM)      |
+| Vector DB      | ChromaDB                            |
+| LLM            | Mistral-7B-Instruct via HuggingFace |
+| Backend        | FastAPI                             |
+| Frontend       | Streamlit                           |
+| PDF Processing | PyPDF                               |
+
+---
+
+## 👨‍💻 **Author**
+
+**Shanmugam Ramanathan**
+SCOM/SCCM Infrastructure Engineer → Transitioning to AI Engineering
+Building practical AI tools for enterprise automation.
+
+---
+
+## 🌟 **Planned Enhancements**
+
+* Source citations inside answers
+* Chat conversation mode
+* PDF viewer + expanders in UI
+* Better grounding and prompt optimization
+* AI Agent for infra troubleshooting
+
+---
+
+If you want, I can generate:
+
+* a **repo banner image**
+* an **architecture diagram image**
+* a polished **LinkedIn announcement post**
+* a **GitHub description + tags**
+
+Just tell me:
+➡️ **“Generate repo banner”** or
+➡️ **“Create LinkedIn post”**
