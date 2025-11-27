@@ -18,10 +18,15 @@ def query_endpoint(payload: QueryRequest):
     res = retrieve(payload.query, top_k=payload.top_k)
     docs = res["documents"][0]
     dists = res["distances"][0]
-    # Build list of context dicts to return to UI
+    metas = res["metadatas"][0]
+
     contexts = []
-    for doc, dist in zip(docs, dists):
-        contexts.append({"document": doc, "distance": dist, "metadata": {}})
+    for i, (doc, dist, meta) in enumerate(zip(docs, dists, metas)):
+        contexts.append({
+            "document": doc,
+            "distance": dist,
+            "metadata": meta
+        })
     # Generate answer using LLM
     answer = generate_answer(docs, payload.query)
     # Return JSON-compatible

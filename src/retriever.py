@@ -34,6 +34,7 @@ def retrieve(query, top_k=3):
         include=["documents", "metadatas", "distances"]
     )
 
+    # print(results['metadatas'][0])
     # print(results['documents'][0])
 
     return results

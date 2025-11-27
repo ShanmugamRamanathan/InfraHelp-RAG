@@ -62,4 +62,5 @@ if submit:
             for i, c in enumerate(contexts):
                 st.markdown(f"**Chunk {i+1} — score: {c.get('distance', 'N/A'):.4f}**")
                 st.code(c.get("document", ""))
-                st.write(f"Source: {c.get('metadata', {}).get('source', 'unknown')}")
+                meta = c.get("metadata", {})
+                st.write(f"Source: {meta.get('source', {})}")
