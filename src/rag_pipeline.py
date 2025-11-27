@@ -1,5 +1,5 @@
-from retriever import retrieve
-from llm_client import generate_answer
+from .retriever import retrieve
+from .llm_client import generate_answer
 
 def RAG_answer(query, top_k=3):
     """

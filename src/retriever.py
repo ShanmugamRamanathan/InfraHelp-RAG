@@ -1,9 +1,11 @@
 import chromadb
+from pathlib import Path
 from chromadb.config import Settings
 from sentence_transformers import SentenceTransformer
 
 # Paths
-CHROMA_DB_DIR = "../chroma_db"
+BASE_DIR = Path(__file__).resolve().parent.parent
+CHROMA_DB_DIR = str(BASE_DIR / "chroma_db")
 COLLECTION_NAME = "infra_help"
 EMBED_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 
