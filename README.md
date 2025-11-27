@@ -223,16 +223,3 @@ Building practical AI tools for enterprise automation.
 * PDF viewer + expanders in UI
 * Better grounding and prompt optimization
 * AI Agent for infra troubleshooting
-
----
-
-If you want, I can generate:
-
-* a **repo banner image**
-* an **architecture diagram image**
-* a polished **LinkedIn announcement post**
-* a **GitHub description + tags**
-
-Just tell me:
-➡️ **“Generate repo banner”** or
-➡️ **“Create LinkedIn post”**
