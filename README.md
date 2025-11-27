@@ -1,8 +1,3 @@
-Got it — here is a **clean, polished, copy-paste-ready `README.md` file** exactly as you need it.
-Just copy this entire block into your `README.md` in GitHub.
-
----
-
 # 📘 **InfraHelp-RAG — AI-Powered SCOM/SCCM Troubleshooting Assistant**
 
 An end-to-end **Retrieval-Augmented Generation (RAG)** system that answers **SCOM/SCCM infrastructure troubleshooting questions** using your own documentation, embeddings, semantic search, and a HuggingFace LLM.
